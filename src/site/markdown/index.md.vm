@@ -62,7 +62,7 @@ list the current pitfalls.
 
 ${esc.h}${esc.h} Upgrading to 4.1.0
 
-Version 4.1.0 builds on Reporting API 4.1.0, Doxia 2.2.0 and Doxia Sitetools 2.1.0. Recompile your report against
+Version 4.1.0 builds on Reporting API 4.1.0, Doxia 2.2.0 and Doxia Sitetools 2.2.0. Recompile your report against
 it; two changes can affect subclasses:
 
 - The protected field `siteRenderer` and the method `getSiteRenderer()` now use the type `SiteRenderer` instead of the
