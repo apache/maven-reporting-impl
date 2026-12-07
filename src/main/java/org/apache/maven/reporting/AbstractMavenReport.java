@@ -112,7 +112,8 @@ public abstract class AbstractMavenReport extends AbstractMojo implements MultiP
     protected List<MavenProject> reactorProjects;
 
     /**
-     * The current Maven session.
+     * The current Maven session. It stays {@code null} when a subclass declares its own field named
+     * {@code mavenSession}, because Maven injects the parameter into that field instead.
      */
     @Parameter(defaultValue = "${session}", readonly = true, required = true)
     protected MavenSession mavenSession;
@@ -338,14 +339,21 @@ public abstract class AbstractMavenReport extends AbstractMojo implements MultiP
 
     private SiteRenderingContext createSiteRenderingContext(Locale locale)
             throws MavenReportException, IOException, SiteToolException {
-        SiteModel siteModel = siteTool.getSiteModel(
-                siteDirectory,
-                locale,
-                mavenSession.getRequest(),
-                project,
-                reactorProjects,
-                repoSession,
-                remoteProjectRepositories);
+        SiteModel siteModel;
+        if (mavenSession != null) {
+            siteModel = siteTool.getSiteModel(
+                    siteDirectory,
+                    locale,
+                    mavenSession.getRequest(),
+                    project,
+                    reactorProjects,
+                    repoSession,
+                    remoteProjectRepositories);
+        } else {
+            // a subclass field of the same name receives the injected session and leaves this one unset
+            siteModel = siteTool.getSiteModel(
+                    siteDirectory, locale, project, reactorProjects, repoSession, remoteProjectRepositories);
+        }
 
         Map<String, Object> templateProperties = new HashMap<>();
         // We tell the skin that we are rendering in standalone mode

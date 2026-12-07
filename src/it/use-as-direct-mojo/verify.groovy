@@ -45,4 +45,9 @@ assert text.contains('<title>Second Page Title')
 assert text.contains('Second page content.')
 assert !text.contains('Custom Maven Report with Renderer content.')
 
+// a report that declares its own mavenSession field still renders when invoked directly
+f = new File(outputDir, 'session-field-report.html')
+assert f.exists()
+assert f.text.contains('Session Field Report content, session set.')
+
 return true
