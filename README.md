@@ -50,3 +50,5 @@ mvn verify -Dinvoker.test=use-as-direct-mojo
 Send pull requests against `master`; pull request titles become entries in the release notes.
 For code style, mailing lists and the rest of the process, see the
 [shared Maven contributor guide](https://maven.apache.org/developers/).
+
+See [AGENTS.md](AGENTS.md) for project-specific regression checks.
